@@ -17,7 +17,9 @@ I had no idea how the different ```Threads``` are handled in this case or how do
 ## AsyncTask Overview
 The important components that constitute an AsyncTask is
 ### Callable
-This component is almost like ```Runnable``` in the sense that both are designed for classes whose instances are to be executed on other thread.  But the difference is that it can also return a result and it can throw checked exceptions. While implementing it yourself, you would have to override its ```call()``` method to execute the task and make it return a value.
+This component is almost like ```Runnable``` in the sense that both are designed for classes whose instances are to be executed on other thread.  But the difference is that it can also return a result and it can throw checked exceptions while a ```Runnable``` can't do these. While implementing it yourself, you would have to override its ```call()``` method to execute the task and make it return a value.  
+
+In AsyncTask, we wrap our main task in a ```Callable``` and pass that to a ```FutureTask.``` I will explain later whay is that done?
 
 ### FutureTask
 It is a component that helps in writing asynchonous code. A given task can be wrapped in a FutureTask and the it can be run asynchronously or on a pool of threads and the FutureTask promises to return some result in the future.
