@@ -10,3 +10,52 @@ A thread pool can be implemented by
 * First create threads and hold them in idle state.
 *  A container to store these threads. Queue can work.
 *  When the pool is handed a Task, it takes a thread from the container (or waits for one to become available if the container is empty), hands it a Task, and meets the barrier. This causes the idle thread to resume execution, invoking the execute() method of the Task it was given. Once execution is complete, the thread hands itself back to the pool to be put into the container for re-use and then meets its barrier, putting itself to sleep until the cycle repeats.
+
+Here is a simple ```ThreadPool``` implementation
+```
+class PooledThread extends Thread{
+    
+    private boolean isStopped=false;
+    private BlockingQueue taksQueue=null;
+
+    public PooledThread(BlockingQueue queue){
+
+       this.taskQueue=queue;
+    }
+  
+    public void run(){
+      
+       while(!isStopped){
+
+           Runnable task=(Runnable)taskQueue.dequeue();
+           task.run();
+          
+       }
+    }
+}
+
+
+class ThreadPool{
+
+  List<PooledThread>mThreadPool=new ArrayList<PooledThread>();
+  BlockingQueue mBlockingQueue=null;
+
+  public ThreadPool(int noOfThreads,int noOfTasks){
+
+      mBlockingQueue=new BlockingQueue(noOfTasks);
+      
+      for(int i=0; i<noOfThreads; i++){
+            mThreadPool.add(new PoolThread(mBlockingQueue));
+        }
+        for(PoolThread thread : mThreadPool){
+            thread.start();
+        }
+  }
+
+  public void execute(Runnable task){
+
+      mBlockingQueue.enqueue(task);
+  }
+
+}
+```
