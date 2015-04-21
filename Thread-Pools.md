@@ -11,7 +11,7 @@ A thread pool can be implemented by
 *  A container to store these threads. Queue can work.
 *  When the pool is handed a Task, it takes a thread from the container (or waits for one to become available if the container is empty), hands it a Task, and meets the barrier. This causes the idle thread to resume execution, invoking the execute() method of the Task it was given. Once execution is complete, the thread hands itself back to the pool to be put into the container for re-use and then meets its barrier, putting itself to sleep until the cycle repeats.
 
-Here is a simple ```ThreadPool``` implementation
+Here is a simple ```ThreadPool``` implementation according to the description above
 ```
 class PooledThread extends Thread{
     
@@ -59,3 +59,10 @@ class ThreadPool{
 
 }
 ```
+
+```Executors``` framework provides methods to create thread pool using the following functions.
+
+* ```newFixedThreadPool```: this method returns a thread pool whose maximum size is fixed. It will create new threads as needed up to the maximum configured size. When the number of threads hits the maximum, the thread pool will maintain the size constant.
+* ```newCachedThreadPool```: this method returns an unbounded thread pool, that is a thread pool without a maximum size. However, this kind of thread pool will tear down unused thread when the load reduces.
+* ```newSingleThreadedExecutor```: this method returns an executor that guarantees that tasks will be executed in a single thread.
+* ```newScheduledThreadPool```: this method returns a fixed size thread pool that supports delayed and timed task execution.
