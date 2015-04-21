@@ -59,6 +59,6 @@ It is an ExecutorService that executes each submitted task using one of possibly
 ## AsyncTask Working
 Those were the key components that will help in getting how ```AsyncTask``` works. Now lets see what happens in each step
 ### What happens when we initialize an AsyncTask?
-It initializes the following things
-1. WorkerRunnable( mWorker)- It is actually a ```Callable``` inside which ```doInBackground()``` is executed and returns the Result to ```onPostExecute()```.
+It initializes the following things  
+1. WorkerRunnable( mWorker)- It is actually a ```Callable``` inside which ```doInBackground()``` is executed and returns the Result to ```onPostExecute()```. The thread is given a ```BACKGROUND_PRIORITY``` here which is less than the priority of the UI thread. Threads with ```BACKGROUND_PRIORITY``` are assigned only a small fraction of the CPU if other foreground threads are busy, so that it wont hurt the foreground performance. BTW, ```mWorker``` is only initialized here and not yet executed.
 
