@@ -10,5 +10,6 @@ public static final Executor THREAD_POOL_EXECUTOR
 
 ```maximumPoolSize``` – Maximum number of threads to allow in the pool. If this is more than the corePoolSize and the current number of threads is >= corePoolSize, then new worker threads will be created only if the queue is full.
 
-```sPoolWorkQueue``` – The task queue which’ll only hold Runnable tasks. It's a ```BlockingQueue.```
+```sPoolWorkQueue``` – The task queue which’ll only hold Runnable tasks. It's a ```BlockingQueue.```  
+
 ```sThreadFactory``` - It creates new threads on demand. More useful instead of hardwiring the calls to new Thread().
