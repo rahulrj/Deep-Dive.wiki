@@ -50,6 +50,7 @@ The ```Executor``` used here is ```SerialExecutor```. Its nothing but an impleme
 
 ## Thread Pools
 
-Thread Pools are used for executing the task with a ```ThreadPoolExecutor```. I have given a description and implementation of Thread Pools here.
+Thread Pools are used for executing the task with a ```ThreadPoolExecutor```. I have given a description and implementation of Thread Pools [here](https://github.com/rahulrj/Deep-Dive/wiki/Thread-Pools). 
 
 ## ThreadPoolExecutor
+It is an ExecutorService that executes each submitted task using one of possibly several pooled threads. A description is given [here](https://github.com/rahulrj/Deep-Dive/wiki/ThreadPoolExecutor).Its instance ```THREAD_POOL_EXECUTOR``` is used in ```AsyncTask```.We will see how this is used in AsyncTask.
