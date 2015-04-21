@@ -47,3 +47,9 @@ This component executes the submitted tasks.An ```Executor``` can be used for ru
 Its an interface with only one method ```execute(Runnable)```. The task submitted can execute in the same thread, in a different thread or a pool of threads, depending on the implementation of the ```execute``` method.
 
 The ```Executor``` used here is ```SerialExecutor```. Its nothing but an implementation of ```Executor```, that executes tasks one at a time in serial order. It maintains an ```ArrayDeque``` in which tasks are enqueued and are extracted for execution.
+
+## Thread Pools
+
+Thread Pools are used for executing the task with a ```ThreadPoolExecutor```. I have given a description and implementation of Thread Pools here.
+
+## ThreadPoolExecutor
