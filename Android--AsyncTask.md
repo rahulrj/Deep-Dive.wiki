@@ -1,5 +1,5 @@
 # Android-AsyncTask
-This post deals with the internal implementation of AsyncTask. I was just curious to find out what happens and now i found out, i decided to publish it so that it can help others.
+This post deals with the internal implementation of AsyncTask.. I was just curious to find out what happens and now i found out, i decided to publish it so that it can help others.
 
 ## My Implementation
 SO the best i could think of AsyncTask is that it does the following when i call ```doInBackground(params).```
