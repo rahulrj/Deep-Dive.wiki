@@ -14,7 +14,7 @@ thread.start();
 ```
 I had no idea how the different ```Threads``` are handled in this case or how do i return the result from ```get()``` method? So i dived-deep and here are the results.
 
-## AsyncTask Overview
+## AsyncTask Components
 The important components that constitute an AsyncTask is
 ### Callable
 This component is almost like ```Runnable``` in the sense that both are designed for classes whose instances are to be executed on other thread.  But the difference is that it can also return a result and it can throw checked exceptions while a ```Runnable``` can't do these. While implementing it yourself, you would have to override its ```call()``` method to execute the task and make it return a value.  
@@ -54,3 +54,11 @@ Thread Pools are used for executing the task with a ```ThreadPoolExecutor```. I 
 
 ## ThreadPoolExecutor
 It is an ExecutorService that executes each submitted task using one of possibly several pooled threads. A description is given [here](https://github.com/rahulrj/Deep-Dive/wiki/ThreadPoolExecutor).Its instance ```THREAD_POOL_EXECUTOR``` is used in ```AsyncTask```.We will see how this is used in AsyncTask.
+
+
+## AsyncTask Working
+Those were the key components that will help in getting how ```AsyncTask``` works. Now lets see what happens in each step
+### What happens when we initialize an AsyncTask?
+It initializes the following things
+1. WorkerRunnable( mWorker)- It is actually a ```Callable``` inside which ```doInBackground()``` is executed and returns the Result to ```onPostExecute()```.
+
