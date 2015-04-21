@@ -43,3 +43,5 @@ In AsyncTask, a ```FutureTask``` is created, which upon running will execute the
 
 ### Executor
 This component executes the submitted tasks.An ```Executor``` can be used for running the ```Runnable``` objects without having to explicitly write ```new Thread(new(RunnableTask())).start()``` for each task and also mostly reusing the already created threads. We can use the syntax ```executor.execute(new RunnableTask1())```
+
+Its an interface with only one method ```execute(Runnable)```. The task submitted can execute in the same thread, in a different thread or a pool of threads, depending on the implementation of the ```execute``` method.
