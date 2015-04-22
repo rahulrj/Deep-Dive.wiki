@@ -73,4 +73,8 @@ public final AsyncTask<Params, Progress, Result> execute(Params... params) {
 ```
 It returns itself and calls the ```Executor```. Here ```sDefaultExecutor``` is the ```SerialExecutor```. Now in ```executeOnExecutor()```,status of the task is checked and is set to ```RUNNING``` if the task is not already running. Also ```onPreExecute()``` is called from here.
 
-Now, the ```params``` that are passed are set in the ```Callable(mWorker)```. And then the most important part happens i.e the ```Executor(sDefaultExecutor)``` executes the ```FutureTask(mFuture)```. ```SerialExecutor``` maintains an ```ArrayDeque``` of ```Runnable(mTasks)``` 
+Now, the ```params``` that are passed are set in the ```Callable(mWorker)```. And then the most important part happens i.e the ```Executor(sDefaultExecutor)``` executes the ```FutureTask(mFuture)```. Note that the ```SerialExecutor``` used here is static and hence the same one will be used across all ```AsyncTask``` instances. 
+ 
+```SerialExecutor``` maintains an ```ArrayDeque``` of ```Runnable(mTasks)``` . So when we say ```executor.execute()```,it inserts the ```FutureTask(mFuture)```at the end of the queue(mTasks). That task is extracted from the queue and it is executed by ```ThreadPoolExecutor(THREAD_POOL_EXECUTOR)```. 
+
+The ```ThreadPoolExecutor``` is used to execute tasks in parallel.Its ```CORE_POOL_SIZE``` is number of processor cores+1 and ```MAX_POOL_SIZE``` is twice the no. of processor cores.
