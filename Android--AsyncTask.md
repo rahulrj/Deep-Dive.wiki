@@ -60,5 +60,17 @@ It is an ExecutorService that executes each submitted task using one of possibly
 Those were the key components that will help in getting how ```AsyncTask``` works. Now lets see what happens in each step
 ### What happens when we initialize an AsyncTask?
 It initializes the following things  
-1. WorkerRunnable( mWorker)- It is actually a ```Callable``` inside which ```doInBackground()``` is executed and returns the Result to ```onPostExecute()```. The thread is given a ```BACKGROUND_PRIORITY``` here which is less than the priority of the UI thread. Threads with ```BACKGROUND_PRIORITY``` are assigned only a small fraction of the CPU if other foreground threads are busy, so that it wont hurt the foreground performance. BTW, ```mWorker``` is only initialized here and not yet executed.
+* WorkerRunnable( mWorker)- It is actually a ```Callable``` inside which ```doInBackground()``` is executed and returns the Result to ```onPostExecute()```. The thread is given a ```BACKGROUND_PRIORITY``` here which is less than the priority of the UI thread. Threads with ```BACKGROUND_PRIORITY``` are assigned only a small fraction of the CPU if other foreground threads are busy, so that it wont hurt the foreground performance. BTW, ```mWorker``` is only initialized here and not yet executed.  
 
+* FutureTask(mFuture)- ```mFuture``` is the ```FutureTask``` here which accepts the above ```Callable```. It is also just initialized here with the ```Callable``` and not executed here.
+
+### When we execute() an AsyncTask?
+The ```execute()``` method is declared in ```AsyncTask``` as
+```
+public final AsyncTask<Params, Progress, Result> execute(Params... params) {
+        return executeOnExecutor(sDefaultExecutor, params);
+    }
+```
+It returns itself and calls the ```Executor```. Here ```sDefaultExecutor``` is the ```SerialExecutor```. Now in ```executeOnExecutor()```,status of the task is checked and is set to ```RUNNING``` if the task is not already running. Also ```onPreExecute()``` is called from here.
+
+Now, the ```params``` that are passed are set in the ```Callable(mWorker)```. And then the most important part happens i.e the ```Executor(sDefaultExecutor)``` executes the ```FutureTask(mFuture)```. ```SerialExecutor``` maintains an ```ArrayDeque``` of ```Runnable(mTasks)``` 
