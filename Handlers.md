@@ -1,7 +1,7 @@
 ## What is a Handler?
 A ```Handler```allows you to send ```Runnable``` objects ```and Message``` objects associated with a thread’s ```MessageQueue```. Each ```Handler``` instance is associated with a single thread and that thread's message queue. When you create a new ```Handler```, it is bound to the thread / message queue of the thread that is creating it -- from that point on, it will deliver messages and runnables to that message queue and execute them as they come out of the message queue.
 
-## How to pass date using Handlers?
+## How to pass data using Handlers?
 When you have to pass any messages to a thread or get a message from other thread, the receiving thread needs a ```MessageQueue```. By default, the thread created using ```new Thread()``` does not have a ```MessageQueue``` associated with it. So to associate a ```MessageQueue```to the thread, we need  a ```Looper```. 
 ```	 
 Class MyThread extends Thread{
