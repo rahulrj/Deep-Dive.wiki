@@ -98,3 +98,5 @@ public static final Executor THREAD_POOL_EXECUTOR
 Now coming back to the process, the ```THREAD_POOL_EXECUTOR``` executes the ```FutureTask(mFuture)```, which in turn executes the task of ```Callable(mWorker)```. As mentioned earlier, ```doInBackground()``` is executed from this ```Callable``` and its result is wrapped into a class ```AsyncResult``` and is sent to the ```Handler(sHandler)``` with the key ```MESSAGE_POST_RESULT.``` The ```Handler``` decodes the result using the passed key and it sends the result to ```onPostExecute()``` from there. 
 
 ```Handler``` is used here because we are passing the data from worker thread to the UI thread. I have also written my understanding of Handlers( by taking from developer docs and various blogs) [here](https://github.com/rahulrj/Deep-Dive/wiki/Handlers)
+
+For ```AsyncTask``` we have also a function ```get()``` which returns the result calculated from ```doInBackground()```. This internally calls ```mFuture.get()``` which gives the result computed by the ```FutureTask```. It is a blocking call and it will wait if it is called and the result has not been calculated.
