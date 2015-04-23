@@ -83,7 +83,7 @@ public static final Executor THREAD_POOL_EXECUTOR
             = new ThreadPoolExecutor(CORE_POOL_SIZE, MAXIMUM_POOL_SIZE, KEEP_ALIVE,
                     TimeUnit.SECONDS, sPoolWorkQueue, sThreadFactory);
 ```
-```sThreadFactory``` is literally a ```ThreadFactory``` which is used to generate ```Thread``` for the Thread Pools. ```ThreadFactory``` is actually an interface which you can implement to give a custom implementation of the available function ```Thread newThread(Runnable r)```. Its used to remove the hardwiring of calls to ```new Thread(Runnable)``` and we can also keep track of a thread  statistics like its count using our own implementation. The following is the implementation of ```ThreadFactory``` in ```AsyncTask.```
+```sThreadFactory``` is literally a Thread Factory which is used to generate ```Thread``` for the Thread Pools. ```ThreadFactory``` is actually an interface which you can implement to give a custom implementation of the available function ```Thread newThread(Runnable r)```. Its used to remove the hardwiring of calls to ```new Thread(Runnable)``` and we can also keep track of a thread  statistics like its count using our own implementation. The following is the implementation of ```ThreadFactory``` in ```AsyncTask.```
 ```
  private static final ThreadFactory sThreadFactory = new ThreadFactory() {
         private final AtomicInteger mCount = new AtomicInteger(1);
@@ -93,3 +93,4 @@ public static final Executor THREAD_POOL_EXECUTOR
         }
     };
 ```
+```sPoolWorkQueue``` is a ```BlockingQueue```. A ```BlockingQueue``` supports operations that wait for the queue to become non-empty when retrieving an element, and wait for space to become available in the queue when storing an element.Storing and retrieving of elements is done according to the conditions mentioned in [TPE](https://github.com/rahulrj/Deep-Dive/wiki/ThreadPoolExecutor) page.
