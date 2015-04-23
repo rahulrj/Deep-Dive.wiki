@@ -71,10 +71,16 @@ public final AsyncTask<Params, Progress, Result> execute(Params... params) {
         return executeOnExecutor(sDefaultExecutor, params);
     }
 ```
-It returns itself and calls the ```Executor```. Here ```sDefaultExecutor``` is the ```SerialExecutor```. Now in ```executeOnExecutor()```,status of the task is checked and is set to ```RUNNING``` if the task is not already running. Also ```onPreExecute()``` is called from here.
+It returns itself and calls the ```Executor```. Here ```sDefaultExecutor``` is a ```SerialExecutor```. Now in ```executeOnExecutor()```,status of the task is checked and is set to ```RUNNING``` if the task is not already running and it throws exception if you try to run the same task again before it has finished. Also ```onPreExecute()``` is called from here, which calls ```onPreExecute()``` of our instance of ```AsyncTask.```
 
-Now, the ```params``` that are passed are set in the ```Callable(mWorker)```. And then the most important part happens i.e the ```Executor(sDefaultExecutor)``` executes the ```FutureTask(mFuture)```. Note that the ```SerialExecutor``` used here is static and hence the same one will be used across all ```AsyncTask``` instances. 
+Now, the ```params``` that are passed with ```AsyncTask``` are set in the ```Callable(mWorker)```. And then the most important part happens i.e the ```Executor(sDefaultExecutor)``` executes the ```FutureTask(mFuture)```. Note that the ```SerialExecutor``` used here is static and hence the same one will be used across all ```AsyncTask``` instances. 
  
 ```SerialExecutor``` maintains an ```ArrayDeque``` of ```Runnable(mTasks)``` . So when we say ```executor.execute()```,it inserts the ```FutureTask(mFuture)```at the end of the queue(mTasks). That task is extracted from the queue and it is executed by ```ThreadPoolExecutor(THREAD_POOL_EXECUTOR)```. 
 
-The ```ThreadPoolExecutor``` is used to execute tasks in parallel.Its ```CORE_POOL_SIZE``` is number of processor cores+1 and ```MAX_POOL_SIZE``` is twice the no. of processor cores.
+The ```ThreadPoolExecutor``` is used to execute tasks in parallel using its pool of threads.Its ```CORE_POOL_SIZE``` is the number of available processor cores in the phone+1 and ```MAX_POOL_SIZE``` is twice the no. of available processor cores.Here is the structure of the TPE used in ```AsyncTask```.
+```
+public static final Executor THREAD_POOL_EXECUTOR
+            = new ThreadPoolExecutor(CORE_POOL_SIZE, MAXIMUM_POOL_SIZE, KEEP_ALIVE,
+                    TimeUnit.SECONDS, sPoolWorkQueue, sThreadFactory);
+```
+```sThreadFactory``` is literally a ```ThreadFactory``` which is used to generate ```Thread``` for the Thread Pools. ```ThreadFactory``` is actually an interface which you can implement to give a custom implementation of the available function ```Thread newThread(Runnable r)```. Its used to remove the hardwiring of calls to ```new Thread(Runnable)``` and we can also keep track of a thread  
