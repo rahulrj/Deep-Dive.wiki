@@ -14,6 +14,7 @@ public static final Executor THREAD_POOL_EXECUTOR
 
 ```sThreadFactory``` - It creates new threads on demand. More useful instead of hardwiring the calls to new Thread().
 
+The following are the requirements for Queuing and Dequeuing a task from the ```BlockingQueue.```
 * If fewer than corePoolSize threads are running, the Executor always prefers adding a new thread rather than queuing.
 * If corePoolSize or more threads are running, the Executor always prefers queuing a request rather than adding a new thread.
 * If a request cannot be queued, a new thread is created unless this would exceed maximumPoolSize, in which case, the task will be rejected.
