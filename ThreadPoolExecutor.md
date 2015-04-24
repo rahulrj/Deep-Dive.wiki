@@ -19,3 +19,5 @@ The following are the requirements for Queuing and Dequeuing a task from the ```
 * If corePoolSize or more threads are running, the Executor always prefers queuing a request rather than adding a new thread.
 * If a request cannot be queued, a new thread is created unless this would exceed maximumPoolSize, in which case, the task will be rejected.
 
+**I didnt write about this on detail because it was written for the sole purpose of assisting my post on ```AsyncTask```. I will elaborate on this shortly.**
+
