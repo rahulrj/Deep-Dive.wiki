@@ -17,9 +17,9 @@ I had no idea how the different ```Threads``` are handled in this case or how do
 ## AsyncTask Components
 The important components that constitute an AsyncTask is
 ### Callable
-This component is almost like ```Runnable``` in the sense that both are designed for classes whose instances are to be executed on other thread.  But the difference is that it can also return a result and it can throw checked exceptions while a ```Runnable``` can't do these. While implementing it yourself, you would have to override its ```call()``` method to execute the task and make it return a value.  
+This component is almost like ```Runnable``` in the sense that both are designed for classes whose instances are to be executed on other thread.  But the difference between them is that it can also return a result and it can throw checked exceptions while a ```Runnable``` can't do these. While implementing it yourself, you would have to override its ```call()``` method to execute the task and make it return a value.  
 
-In AsyncTask, we wrap our main task in a ```Callable``` and pass that to a ```FutureTask.``` The ```Callable``` that is used here is ```WorkerRunnable<Params,Result>mWorker```. ```Result``` is passed as parameter to the ```Callable``` because it returns a value of type ```Result``` from its ```call()``` method. We will discuss later what happens in this callable.
+In AsyncTask, we wrap our main task in a ```Callable``` and pass that to a ```FutureTask```(explained below). The ```Callable``` that is used here is ```WorkerRunnable<Params,Result>mWorker```. ```Result``` is passed as parameter to the ```Callable``` because it returns a value of type ```Result``` from its ```call()``` method. We will discuss later what happens in this callable.
 ```
  class WorkerRunnable<Params, Result> implements Callable<Result> {
         Params[] mParams;
@@ -28,10 +28,10 @@ In AsyncTask, we wrap our main task in a ```Callable``` and pass that to a ```Fu
 
 ### FutureTask
 * It is a component that helps in writing asynchonous code. 
-* A given task can be wrapped in a FutureTask and the it can be run asynchronously on an ```Executor``` and the FutureTask promises to return some result in the future.
-* It provides methods to start and cancel a computation, query to check if the computation is complete and also return the value of computation. Thats why we are able to get the result from ```AsyncTask``` using ```get()``` method and also cancel the task using ```cancel()``` method.
+* A given task can be wrapped in a FutureTask and the it can be run asynchronously on an ```Executor```using a background thread or a pool of threads and a FutureTask promises to return some result in the future.
+* It provides methods to start and cancel a computation, query to check if the computation is complete and also return the value of computation. Thats why we are able to get the result from ```AsyncTask``` using ```get()``` method and also cancel the task using ```cancel()``` method. 
 
-In AsyncTask, a ```FutureTask``` is created, which upon running will execute the above ```Callable.```And we will specify what should be done when ```FutureTask``` finishes its operation in ```done()``` method.
+In AsyncTask, a ```FutureTask``` is created, which upon running will execute the above ```Callable.```This ```FutureTask``` is executed on a different thread.And we will specify what should be done when ```FutureTask``` finishes its operation in ```done()``` method.
 ```
   mFuture = new FutureTask<Result>(mWorker) {
             @Override
@@ -42,7 +42,7 @@ In AsyncTask, a ```FutureTask``` is created, which upon running will execute the
 ```
 
 ### Executor
-This component executes the submitted tasks.An ```Executor``` can be used for running the ```Runnable``` objects without having to explicitly write ```new Thread(new(RunnableTask())).start()``` for each task and also mostly reusing the already created threads. We can use the syntax ```executor.execute(new RunnableTask1())```
+This component executes the submitted tasks.An ```Executor``` can be used for running the ```Runnable``` objects without having to explicitly write ```new Thread(new(RunnableTask())).start()``` for each task and also mostly reusing the already created threads. We can use the syntax ```executor.execute(new RunnableTask1())``` for running the tasks.
 
 Its an interface with only one method ```execute(Runnable)```. The task submitted can execute in the same thread, in a different thread or a pool of threads, depending on the implementation of the ```execute``` method.
 
