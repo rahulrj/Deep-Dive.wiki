@@ -3,7 +3,7 @@ startWakefulService(Context context, Intent intent)
 completeWakefulIntent(Intent intent)
 
 ## startWakefulService
-It uses a ```SparseArray``` to maintain a list of active locks in the system. The ```id``` used here in a simple auto-incremented integer. So if 2,147,483,647 components use ```WakeFulBroadcastReceiver``` at the same time, it will cause Integer Overflow !!!.
+It uses a ```SparseArray``` to maintain a list of active locks in the system. The ```id``` used here in a simple auto-incremented integer. So if 2,147,483,647 components use ```WakeFulBroadcastReceiver``` at the same time, it will cause Integer Overflow !!!. The ```id``` is inserted in the intent passed to this function.
 
 ```SparseArrays``` map integers to Objects. Unlike a normal array of Objects, there can be gaps in the indices. 
 It is intended to be more memory efficient than using a ```HashMap``` to map Integers to Objects.
@@ -15,3 +15,8 @@ This container keeps its mappings in an array data structure, using a binary sea
 Coming back to WBR, the intent that is passed to it is given a separate id which is stored in the ```SparseArray``` so that it can be removed when the task is done. A wakelock is acquired using the ```PowerManager``` class function ```powerManager.newWakeLock```. 
 It just acquires a ```PARTIAL_WAKE_LOCK``` which is 
 > Ensures that the CPU is running; the screen and keyboard backlight will be allowed to go off.If the user presses the power button, then the screen will be turned off but the CPU will be kept on until all partial wake locks have been released
+
+The ```Service``` which is passed in the intent is started and the lock is acquired for 60 seconds. So even if you forget to release the lock , it will be released after 60 sec. 
+
+## completeWakefulIntent
+You just have to pass the same intent to this function which was passed to ```startWakefulService(context,intent)```. It removes the entry from the ```SparseArray``` and releases the lock using the id to identify the wakelock instance from the ```SparseArray```. This function will return true in any case, whether the lock is released or not. It will just give a warning if a wakelock instance with that particular ```id``` is not found in the ```SparseArray```.
