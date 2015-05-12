@@ -20,4 +20,6 @@ It just acquires a ```PARTIAL_WAKE_LOCK``` which is
 The ```Service``` which is passed in the intent is started and the lock is acquired for 60 seconds by default. So even if you forget to release the lock , it will be released after 60 sec. In other case, it will be release when you call ```completeWakefulIntent(intent)``` with the intent.
 
 ## completeWakefulIntent
-You just have to pass the same intent to this function which was passed to ```startWakefulService(context,intent)```. It removes the entry from the ```SparseArray``` and releases the lock using the id to identify the wakelock instance from the ```SparseArray```. This function will return true in any case, whether the lock is released or not. It will just give a warning if a wakelock instance with that particular ```id``` is not found in the ```SparseArray```.
+* You just have to pass the same intent to this function which was passed to ```startWakefulService(context,intent)```. 
+* It removes the entry from the ```SparseArray``` and releases the lock using the id to identify the wakelock instance from the ```SparseArray```. 
+* This function will return true in any case, whether the lock is released or not. It will just give a warning if a wakelock instance with that particular ```id``` is not found in the ```SparseArray```.
