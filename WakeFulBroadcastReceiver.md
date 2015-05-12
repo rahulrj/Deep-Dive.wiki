@@ -12,11 +12,11 @@ This container keeps its mappings in an array data structure, using a binary sea
  Another important aspect of ```SparseArray``` is that it only uses an array to store all elements while ```HashMap ```uses ```Entry```, so``` SparseArray``` costs significant less memory than a ```HashMap```
  It is intended to be more memory efficient than using a ```HashMap``` to map Integers to Objects, both because it avoids auto-boxing keys and its data structure doesn't rely on an extra entry object for each mapping.
 
-Coming back to WBR, the intent that is passed to it is given a separate id which is stored in the ```SparseArray``` so that it can be removed when the task is done. A wakelock is acquired using the ```PowerManager``` class function ```powerManager.newWakeLock```. 
+Coming back to WBR, the intent that is passed to it is given a separate id which is stored in the ```SparseArray```  along with a wakelock instance so that it can be removed when the task is done. A wakelock is acquired using the ```PowerManager``` class function ```powerManager.newWakeLock```. 
 It just acquires a ```PARTIAL_WAKE_LOCK``` which is 
 > Ensures that the CPU is running; the screen and keyboard backlight will be allowed to go off.If the user presses the power button, then the screen will be turned off but the CPU will be kept on until all partial wake locks have been released
 
-The ```Service``` which is passed in the intent is started and the lock is acquired for 60 seconds. So even if you forget to release the lock , it will be released after 60 sec. 
+The ```Service``` which is passed in the intent is started and the lock is acquired for 60 seconds by default. So even if you forget to release the lock , it will be released after 60 sec. In other case, it will be release when you call ```completeWakefulIntent(intent)``` with the intent.
 
 ## completeWakefulIntent
 You just have to pass the same intent to this function which was passed to ```startWakefulService(context,intent)```. It removes the entry from the ```SparseArray``` and releases the lock using the id to identify the wakelock instance from the ```SparseArray```. This function will return true in any case, whether the lock is released or not. It will just give a warning if a wakelock instance with that particular ```id``` is not found in the ```SparseArray```.
