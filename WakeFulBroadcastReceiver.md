@@ -8,8 +8,6 @@ It uses a ```SparseArray``` to maintain a list of active locks in the system. Th
 ```SparseArrays``` map integers to Objects. Unlike a normal array of Objects, there can be gaps in the indices. 
 It is intended to be more memory efficient than using a ```HashMap``` to map Integers to Objects.
 This container keeps its mappings in an array data structure, using a binary search to find keys. 
- 
-To help with performance, the container includes an optimization when removing keys: instead of compacting its array immediately, it leaves the removed entry marked as deleted. The entry can then be re-used for the same key, or compacted later in a single garbage collection step of all removed entries. This garbage collection will need to be performed at any time the array needs to be grown or the the map size or entry values are retrieved.
- 
-Another important aspect of ```SparseArray``` is that it only uses an array to store all elements while ```HashMap ```uses ```Entry```, so``` SparseArray``` costs significant less memory than a ```HashMap```
+ To help with performance, the container includes an optimization when removing keys: instead of compacting its array immediately, it leaves the removed entry marked as deleted. The entry can then be re-used for the same key, or compacted later in a single garbage collection step of all removed entries. This garbage collection will need to be performed at any time the array needs to be grown or the the map size or entry values are retrieved.
+ Another important aspect of ```SparseArray``` is that it only uses an array to store all elements while ```HashMap ```uses ```Entry```, so``` SparseArray``` costs significant less memory than a ```HashMap```
  It is intended to be more memory efficient than using a ```HashMap``` to map Integers to Objects, both because it avoids auto-boxing keys and its data structure doesn't rely on an extra entry object for each mapping.
