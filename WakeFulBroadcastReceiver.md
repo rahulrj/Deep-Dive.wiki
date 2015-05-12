@@ -1,6 +1,6 @@
 Helper for the common pattern of implementing a ```BroadcastReceiver``` that receives a device wakeup event and then passes the work off to a ```Service```, while ensuring that the device does not go back to sleep during the transition. It acquires a device lock event and prevents the CPU from sleeping or dimming the screen according to the flags provided.  It provides two methods
-startWakefulService(Context context, Intent intent)
-completeWakefulIntent(Intent intent)
+* startWakefulService(Context context, Intent intent)
+* completeWakefulIntent(Intent intent)
 
 ## startWakefulService
 It uses a ```SparseArray``` to maintain a list of active locks in the system. The ```id``` used here in a simple auto-incremented integer. So if 2,147,483,647 components use ```WakeFulBroadcastReceiver``` at the same time, it will cause Integer Overflow !!!. The ```id``` is inserted in the intent passed to this function.
