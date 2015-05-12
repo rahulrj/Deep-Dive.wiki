@@ -5,6 +5,7 @@ Helper for the common pattern of implementing a ```BroadcastReceiver``` that rec
 ## startWakefulService
 It uses a ```SparseArray``` to maintain a list of active locks in the system. The ```id``` used here in a simple auto-incremented integer. So if 2,147,483,647 components use ```WakeFulBroadcastReceiver``` at the same time, it will cause Integer Overflow !!!. The ```id``` is inserted in the intent passed to this function.
 
+### SparseArray
 ```SparseArrays``` map integers to Objects. Unlike a normal array of Objects, there can be gaps in the indices. 
 It is intended to be more memory efficient than using a ```HashMap``` to map Integers to Objects.
 This container keeps its mappings in an array data structure, using a binary search to find keys. 
