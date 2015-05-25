@@ -25,3 +25,7 @@ public static Singleton getInstanceDC() {
 return _instance; 
 }
 ```
+Here first check ensures that we dont always make a call to the synchronized block every time we try to get an instance of the class. And the second check is obviously needed.As there are two checks involved, it is called Double Checked Locking.
+
+But this code will also break sometimes in case of multiple threads. Lets say there are two thread A and B and thread A goes first in the synchronized block. By the time thread B passes ```_instance == null```, thread A might not construct new Singleton().It is not guaranteed  that assignment to ```_instance``` happens-before creation of the object. The object might me in the creation phase still. So when Thread B comes in the synchronized block, it will see the ```_instance``` as ```NULL``` and again create an instance.
+The solution for this is to make the ```_instance``` as ```volatile```.  In case one thread reads and writes the value of a volatile variable, and other threads only read the variable, then the reading threads are guaranteed to see the latest value written to the volatile variable. Without making the variable volatile, this would not be guaranteed.
