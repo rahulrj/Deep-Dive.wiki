@@ -12,3 +12,16 @@ But this code is not synchronized. If multiple threads try to create an instance
 the time you call this method, while synchronization is only needed on first class, when Singleton instance is created.So the following method is one of the ways to keep only a part of the code synchronized.
 
 ## Double Checked Locking
+
+```
+public static Singleton getInstanceDC() {
+  if (_instance == null) {
+    synchronized (Singleton.class) { 
+       if (_instance == null) { 
+          _instance = new Singleton();
+        } 
+     }
+   } 
+return _instance; 
+}
+```
