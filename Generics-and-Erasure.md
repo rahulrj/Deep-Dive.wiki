@@ -37,3 +37,11 @@ processStringList(Collections.emptyList())
 The invocation of ```Collections.emptyList``` returns a value of type ```List<Object>```, which is incompatible with the method ```processStringList```. Thus, in Java SE 7, you must specify the value of the value of the type argument as follows ```processStringList(Collections.<String>emptyList())```
 
 This is no longer necessary in Java SE 8. The notion of what is a target type has been expanded to include method arguments, such as the argument to the method ```processStringList```. In this case, ```processStringList``` requires an argument of type ```List<String>```. The method ```Collections.emptyList``` returns a value of ```List<T>```, so using the target type of ```List<String>```, the compiler infers that the type argument T has a value of String. Thus, in Java SE 8,it compiles fine.
+
+## Wildcards
+
+### Upper Bounded Wildcards
+Its used  to relax the restrictions on a variable. To write the method that works on lists of Number and the subtypes of Number, such as Integer, Double, and Float, we would write
+```
+public static void process(List<? extends Number> list) { /* ... */ }
+```
