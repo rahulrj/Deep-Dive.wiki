@@ -22,3 +22,18 @@ The target type of an expression is the data type that the Java compiler expects
 List<String> listOne = Collections.emptyList();
 ```
 This statement is expecting an instance of ```List<String>``` this data type is the target type. Because the method ```emptyList()``` returns a value of type ```List<T>```, the compiler infers that the type argument T must be the value ```String```. 
+
+Consider the following method:
+```
+void processStringList(List<String> stringList) {
+    // process stringList
+}
+```
+Suppose you want to invoke the method ```processStringList``` with an empty list. In Java SE 7, the following statement does not compile:
+
+```processStringList(Collections.emptyList());```
+
+The invocation of ```Collections.emptyList``` returns a value of type ```List<Object>```, which is incompatible with the method ```processStringList```. Thus, in Java SE 7, you must specify the value of the value of the type argument as follows ```processStringList(Collections.<String>emptyList())```
+
+This is no longer necessary in Java SE 8. The notion of what is a target type has been expanded to include method arguments, such as the argument to the method ```processStringList```. In this case, ```processStringList``` requires an argument of type ```List<String>```. The method ```Collections.emptyList``` returns a value of ```List<T>```, so using the target type of ```List<String>```, the compiler infers that the type argument T has a value of String. Thus, in Java SE 8, the following statement compiles:
+```processStringList(Collections.emptyList())```
