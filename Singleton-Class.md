@@ -46,3 +46,19 @@ public class Singleton{
 This is more efficient than the above two methods. The ```INSTANCE``` gets created when this class is loaded into memory. So there is no need to make it thread safe also. 
 
 ## Enum Singleton
+
+Enum is thread safe and implementation of Singleton through Enum ensures that your singleton will have only one instance even in a multithreaded environment. 
+```
+public enum SingletonEnum {
+  INSTANCE;
+  public void doStuff(){
+    System.out.println("Singleton using Enum");
+  }
+}
+```
+Enum is a special case of Class declaration.It actually compiles to the following
+```
+public final class SingletonEnum {
+    public final static SingletonEnum  INSTANCE = new SingletonEnum (); 
+}
+```
