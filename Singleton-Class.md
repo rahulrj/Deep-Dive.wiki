@@ -62,3 +62,4 @@ public final class SingletonEnum {
     public final static SingletonEnum  INSTANCE = new SingletonEnum (); 
 }
 ```
+When your code first accesses INSTANCE, the class MySingleton will be loaded and initialized by the JVM. This process initializes the static field above once
