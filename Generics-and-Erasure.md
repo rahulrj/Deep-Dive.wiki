@@ -45,3 +45,5 @@ Its used  to relax the restrictions on a variable. To write the method that work
 ```
 public static void process(List<? extends Number> list) { /* ... */ }
 ```
+### Unbounded Wildcards
+The unbounded wildcard type is specified using the wildcard character (?), for example, ```List<?>```. This is called a list of unknown type. For example, a function which accepts ```List<Integer>```, ```List<String>```, ```List<Double>``` is ```printList(List<?> list)```.
