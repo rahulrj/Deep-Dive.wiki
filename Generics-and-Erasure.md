@@ -15,3 +15,10 @@ It enables you to invoke a generic method as you would an ordinary method, witho
 Also,You can replace the type arguments required to invoke the constructor of a generic class with an empty set of type parameters (<>) as long as the compiler can infer the type arguments from the context like the following.
 ```Map<String, List<String>> myMap = new HashMap<>();``` 
 But ```Map<String, List<String>> myMap = new HashMap();``` will generate an unchecked conversion warning because the HashMap() constructor refers to the HashMap raw type, not the ```Map<String, List<String>>``` type:
+
+### Target Types
+The target type of an expression is the data type that the Java compiler expects depending on where the expression appears. For the function ```static <T> List<T> emptyList();```, if we call it as
+```
+List<String> listOne = Collections.emptyList();
+```
+This statement is expecting an instance of ```List<String>``` this data type is the target type. Because the method ```emptyList()``` returns a value of type ```List<T>```, the compiler infers that the type argument T must be the value ```String```. 
