@@ -30,8 +30,9 @@ void processStringList(List<String> stringList) {
 }
 ```
 Suppose you want to invoke the method ```processStringList``` with an empty list. In Java SE 7, the following statement does not compile:
-
-```processStringList(Collections.emptyList());```
+```
+processStringList(Collections.emptyList())
+```
 
 The invocation of ```Collections.emptyList``` returns a value of type ```List<Object>```, which is incompatible with the method ```processStringList```. Thus, in Java SE 7, you must specify the value of the value of the type argument as follows ```processStringList(Collections.<String>emptyList())```
 
