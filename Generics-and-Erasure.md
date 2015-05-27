@@ -85,13 +85,16 @@ public class Node<T extends Comparable<T>> {
 Same is the case with generic parameters in methods.
 
 ## Generics Restrictions
-Generic Types cannot be instantiated with Primitive Types.  
-Instances of Type Parameters cannot be  created.
-As a workaround, you can create an object of a type parameter through reflection:
-```
-public static <E> void append(List<E> list, Class<E> cls) throws Exception {
-    E elem = cls.newInstance();   
-    list.add(elem);
-}
-```
-Cannot Declare Static Fields Whose Types are Type Parameters
+* Generic Types cannot be instantiated with Primitive Types.  
+* Instances of Type Parameters cannot be  created.
+* As a workaround, you can create an object of a type parameter through reflection:
+ ```
+ public static <E> void append(List<E> list, Class<E> cls) throws Exception {
+     E elem = cls.newInstance();   
+     list.add(elem);
+ }
+ ```
+* Cannot Declare Static Fields Whose Types are Type Parameters
+* Cannot Create Arrays of Parameterized Types
+* Cannot Create, Catch, or Throw Objects of Parameterized Types
+* Cannot Overload a Method Where the Formal Parameter Types of Each Overload Erase to the Same Raw Type
