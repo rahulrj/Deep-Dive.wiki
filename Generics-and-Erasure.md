@@ -82,3 +82,4 @@ public class Node<T extends Comparable<T>> {
 }
 ``` 
 ```T``` is replaced by ```Comparable``` at runtime.
+Same is the case with generic parameters in methods.
