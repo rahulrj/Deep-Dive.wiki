@@ -46,4 +46,7 @@ Its used  to relax the restrictions on a variable. To write the method that work
 public static void process(List<? extends Number> list) { /* ... */ }
 ```
 ### Unbounded Wildcards
-The unbounded wildcard type is specified using the wildcard character (?), for example, ```List<?>```. This is called a list of unknown type. For example, a function which accepts ```List<Integer>```, ```List<String>```, ```List<Double>``` is ```printList(List<?> list)```.
+The unbounded wildcard type is specified using the wildcard character (?), for example, ```List<?>```. This is called a list of unknown type. For example, a function which accepts ```List<Integer>```, ```List<String>```, ```List<Double>``` is ```printList(List<?> list)```. It's important to note that ```List<Object>``` and ```List<?>``` are not the same. You can insert an Object, or any subtype of Object, into a ```List<Object>```. But you can only insert null into a ```List<?>.
+
+### Lower Bounded Wildcards
+A lower bounded wildcard restricts the unknown type to be a specific type or a super type of that type.A lower bounded wildcard is expressed using the wildcard character ('?'), following by the super keyword, followed by its lower bound: ```<? super A>```.
