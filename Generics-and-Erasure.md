@@ -50,3 +50,15 @@ The unbounded wildcard type is specified using the wildcard character (?), for e
 
 ### Lower Bounded Wildcards
 A lower bounded wildcard restricts the unknown type to be a specific type or a super type of that type.A lower bounded wildcard is expressed using the wildcard character ('?'), following by the super keyword, followed by its lower bound: ```<? super A>```.
+
+### Wildcards And Subtyping
+As we know, the following throws compile error
+```
+List<B> lb = new ArrayList<>();
+List<A> la = lb; 
+```
+because ```List<Integer>``` is not a subtype of ```List<Number>```. But the following will work fine
+```
+List<? extends Integer> intList = new ArrayList<>();
+List<? extends Number>  numList = intList;
+```
