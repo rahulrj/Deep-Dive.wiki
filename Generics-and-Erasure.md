@@ -83,3 +83,14 @@ public class Node<T extends Comparable<T>> {
 ``` 
 ```T``` is replaced by ```Comparable``` at runtime.
 Same is the case with generic parameters in methods.
+
+## Generics Restrictions
+Generic Types cannot be instantiated with Primitive Types.
+Instances of Type Parameters cannot be  created.
+As a workaround, you can create an object of a type parameter through reflection:
+```
+public static <E> void append(List<E> list, Class<E> cls) throws Exception {
+    E elem = cls.newInstance();   
+    list.add(elem);
+}
+```
