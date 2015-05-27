@@ -85,7 +85,7 @@ public class Node<T extends Comparable<T>> {
 Same is the case with generic parameters in methods.
 
 ## Generics Restrictions
-Generic Types cannot be instantiated with Primitive Types.
+Generic Types cannot be instantiated with Primitive Types.  
 Instances of Type Parameters cannot be  created.
 As a workaround, you can create an object of a type parameter through reflection:
 ```
@@ -94,3 +94,4 @@ public static <E> void append(List<E> list, Class<E> cls) throws Exception {
     list.add(elem);
 }
 ```
+Cannot Declare Static Fields Whose Types are Type Parameters
