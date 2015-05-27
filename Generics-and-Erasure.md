@@ -62,3 +62,23 @@ because ```List<Integer>``` is not a subtype of ```List<Number>```. But the foll
 List<? extends Integer> intList = new ArrayList<>();
 List<? extends Number>  numList = intList;
 ```
+
+## Erasure
+Java compiler applies type erasure to replace all type parameters in generic types with their bounds or Object if the type parameters are unbounded. The produced bytecode, therefore, contains only ordinary classes, interfaces, and methods.
+
+### Erasure of Generic Types
+During the type erasure process, the Java compiler erases all type parameters and replaces each with its first bound if the type parameter is bounded, or Object if the type parameter is unbounded. For example for
+```
+public class Node<T> {
+    private T data;
+    private Node<T> next;
+}
+```
+```T``` is replaced by ```Object``` everywhere. 
+In case of a bounded type parameter
+```
+public class Node<T extends Comparable<T>> {
+  ...
+}
+``` 
+```T``` is replaced by ```Comparable``` at runtime.
