@@ -15,7 +15,7 @@ and the other function is mentioned below, which creates an array of ```Parcelab
 public T[] newArray(int size);
 ```
 
-There is one other interface  ```ClassLoaderCreator``` and other things like ```PARCELABLE_WRITE_RETURN_VALUE``` and ```describeContents()``` which i really didnt understand at this point. So cant write anything about them.
+There is one other interface  ```ClassLoaderCreator``` and other things like ```PARCELABLE_WRITE_RETURN_VALUE``` and ```describeContents()``` which i really didnt understand at this point as there are many things related to it like ```ClassLoader``` etc . So cant write anything about them.
 
 
 The method of writing ```Parcelable``` is straight forward and is given well on developer site.In a special case when an object references another object, obviously we have to make the other object as ```Parcelable``` as well.
