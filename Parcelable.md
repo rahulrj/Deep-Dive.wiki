@@ -14,3 +14,25 @@ and the other function is mentioned below, which creates an array of ```Parcelab
 ```
 public T[] newArray(int size);
 ```
+
+There is one other interface  ```ClassLoaderCreator``` and other things like ```PARCELABLE_WRITE_RETURN_VALUE``` and ```describeContents()``` which i really didnt understand at this point. So cant write anything about them.
+
+
+The method of writing ```Parcelable``` is straight forward and is given well on developer site.In a special case when an object references another object, obviously we have to make the other object as ```Parcelable``` as well.
+```
+public class ObjectB implements Parcelable {   
+    private ObjectA obj; 
+}
+```
+
+In ```writeToParcel()``` method of ObjectB, pass ObjectA as
+@Override public void writeToParcel(Parcel dest, int flags) {
+   dest.writeParcelable(obj, flags);
+}
+and while creating the instance of the parcel
+private void readFromParcel(Parcel in) {
+
+obj = in.readParcelable(ObjectA.class.getClassLoader()); 
+}
+
+
