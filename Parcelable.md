@@ -24,15 +24,17 @@ public class ObjectB implements Parcelable {
     private ObjectA obj; 
 }
 ```
-
+```
 In ```writeToParcel()``` method of ObjectB, pass ObjectA as
 @Override public void writeToParcel(Parcel dest, int flags) {
    dest.writeParcelable(obj, flags);
 }
+```
 and while creating the instance of the parcel
+```
 private void readFromParcel(Parcel in) {
-
-obj = in.readParcelable(ObjectA.class.getClassLoader()); 
+   obj = in.readParcelable(ObjectA.class.getClassLoader()); 
 }
+```
 
 
