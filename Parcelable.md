@@ -4,4 +4,13 @@ A short definition of an Android Parcel would be that of a message container for
 But Parcels can also be used within the same process, to pass data across different components of a same application. As an example, a typical Android application has several screens, called "Activities" , and needs to communicate data or action from one Activity to the next. To write an object than can be passed through, we can implement the Parcelable interface
 
 ##Parcelable
-Its an interface for classes whose instances can be written to and restored from a Parcel.  Classes implementing the Parcelable interface must also have a static field called ```CREATOR```, which is an object implementing the  ```Parcelable.Creator``` interface.
+Its an interface for classes whose instances can be written to and restored from a Parcel.  Classes implementing the Parcelable interface must also have a static field called ```CREATOR```, which is an object implementing the  ```Parcelable.Creator``` interface. This is the only function in ```Parcelable``` class which i understood properly.
+The ```Creator``` interface has two methods
+```
+public T createFromParcel(Parcel source);
+```
+This creates a new instance of the ```Parcelable``` class, instantiating it from the given Parcel whose data had previously been written by ```writeToParcel()```.
+and the other function is mentioned below, which creates an array of ```Parcelable``` class.
+```
+public T[] newArray(int size);
+```
