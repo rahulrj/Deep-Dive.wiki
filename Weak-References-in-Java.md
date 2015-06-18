@@ -3,4 +3,14 @@ A strong reference is an ordinary Java reference, the kind we use every day. As 
 ```
 Object object=new Object()
 ```
-creates a new instance of ```Object``` and stores a strong reference to it in the variable ```object```.If an object is reachable via a chain of strong references (strongly reachable), it is not eligible for garbage collection. As we don't want the garbage collector destroying objects we're working on,this is one of the normal cases.
+creates a new instance of ```Object``` and stores a strong reference to it in the variable ```object```.If an object is reachable via a chain of strong references (strongly reachable), it is not eligible for garbage collection. As we don't want the garbage collector destroying objects we're working on,this is one of the normal cases. 
+
+### Weak Reference
+A weak reference, simply put, is a reference that isn't strong enough to force an object to remain in memory. Weak references allow you to leverage the garbage collector's ability to determine reachability for you, so you don't have to do it yourself. It can be created like this
+```
+WeakReference<Object> weakObject = new WeakReference<Object>(object);
+```
+and then elsewhere in the code we can use weakObject.get() to get the actual Widget object. The weak reference isn't strong enough to prevent garbage collection, so we may find (if there are no strong references to the widget) that weakObject.get() suddenly starts returning null.
+ 
+One common example that will help in getting to ```Weakreferenece``` is that suppose we store key-value pair in a HashMap and the key in this is a variable that holds a strong reference to an object.Now at any point of time in the program, if the key object becomes NULL, then ideally the key-value pair should be removed from the HashMap. But it wont be removed in this case.
+But if the key is a weak reference to an object, then it will be removed anytime by the GC. So if the key is GCed, then the corresponding value will be removed from the map too.
