@@ -12,5 +12,6 @@ WeakReference<Object> weakObject = new WeakReference<Object>(object);
 ```
 and then elsewhere in the code we can use weakObject.get() to get the actual Widget object. The weak reference isn't strong enough to prevent garbage collection, so we may find (if there are no strong references to the widget) that weakObject.get() suddenly starts returning null.
  
-One common example that will help in getting to ```Weakreferenece``` is that suppose we store key-value pair in a HashMap and the key in this is a variable that holds a strong reference to an object.Now at any point of time in the program, if the key object becomes NULL, then ideally the key-value pair should be removed from the HashMap. But it wont be removed in this case.
+One common example that will help in getting to ```Weakreferenece``` is that suppose we store key-value pair in a HashMap and the key in this is a variable that holds a strong reference to an object.Now at any point of time in the program, if the key object becomes NULL, then ideally the key-value pair should be removed from the HashMap. But it wont be removed in this case.  
+
 But if the key is a weak reference to an object, then it will be removed anytime by the GC. So if the key is GCed, then the corresponding value will be removed from the map too.
