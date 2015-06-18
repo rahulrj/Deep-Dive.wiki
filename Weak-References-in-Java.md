@@ -19,3 +19,6 @@ Another common example is suppose that we store some images in our cache memory 
 
 ### Reference Queue
 Since weak references are also objects, we need to clean them up if the object that they have been referencing to has become garbage. So we need to pass a ```ReferenceQueue``` into the constructor at the time of creation of the weak reference.Then the garbage collector will append that weak reference to the ```ReferenceQueue``` when it is no longer needed. And the queue can be processed and cleaned up at regular intervals.
+
+### Soft Reference
+Soft references behave the same like Weak reference, but they are retained as long as the memory is available in plenty.So they wont be disposed immediately at GC, if some memory is available for them to live.So they are the best options for an image cache. Because in this case, the GC will remove the image when the memory is not available.
