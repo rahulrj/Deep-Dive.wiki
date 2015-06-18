@@ -16,3 +16,6 @@ One common example that will help in getting to ```Weakreferenece``` is that sup
 But if the key is a weak reference to an object, then it will be removed anytime by the GC. So if the key is GCed, then the corresponding value will be removed from the map too.  
 
 Another common example is suppose that we store some images in our cache memory and if the cache contains a strong reference to those images, then those images wont be ever removed by the GC. We will have to manually determine which images are no longer needed and then remove them. But if the cache has a weak reference, it will be automatically removed by the garbage collector.
+
+### Reference Queue
+Since weak references are also objects, we need to clean them up if the object that they have been referencing to has become garbage. So we need to pass a ```ReferenceQueue``` into the constructor at the time of creation of the weak reference.Then the garbage collector will append that weak reference to the ```ReferenceQueue``` when it is no longer needed. And the queue can be processed and cleaned up at regular intervals.
