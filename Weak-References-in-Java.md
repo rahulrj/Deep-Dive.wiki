@@ -22,3 +22,6 @@ Since weak references are also objects, we need to clean them up if the object t
 
 ### Soft Reference
 Soft references behave the same like Weak reference, but they are retained as long as the memory is available in plenty.So they wont be disposed immediately at GC, if some memory is available for them to live.So they are the best options for an image cache. Because in this case, the GC will remove the image when the memory is not available.
+
+### Phantom Reference
+They are the rarely used reference type. Calling ```get()``` on a  Phantom Reference will always return NULL. When we construct a phantom reference we must always pass in a ```ReferenceQueue```.So a phantom reference can be used to see when the object is GCed. The phantom reference is enqueued after it has been physically removed from memory — as opposed to weak references which are enqueued before they’re finalized or GCed. 
