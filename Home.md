@@ -6,6 +6,6 @@ from Developer documentation and various blog posts and articles. These are just
 So there is a high chance that you have read the description or code somewhere else also.  Its not about research or 100% originality here. They are just my understandings taken out after reading from various sources.
 
 1. ABC
-2. DEF
-3. EFD
+1. DEF
+1. EFG
  
